@@ -7,6 +7,7 @@ const SEASONS = ['winter', 'spring', 'summer', 'autumn'];
 const Intro = {
   /* tek seferlik özel açılışlar: süresi bitince görünmez, ayarlarda yer almaz */
   SPECIAL: [
+    { kind: 'fireplace', from: 0, until: new Date(2026, 11, 18, 23, 59, 59).getTime(), brand: true },
     { kind: 'coffee', from: 0, until: new Date(2026, 10, 26, 23, 59, 59).getTime(), brand: true },
     { kind: 'lale', from: new Date(2026, 10, 4, 23, 0, 0).getTime(), until: new Date(2026, 10, 5, 23, 58, 59).getTime() },
     { kind: 'mum', from: 0, until: new Date(2026, 10, 4, 23, 59, 59).getTime() }

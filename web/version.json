@@ -1,6 +1,6 @@
 {
- "version": 28,
- "date": "25.11.2026",
+ "version": 29,
+ "date": "17.12.2026",
  "notes": "Küçük iyileştirmeler",
  "files": [
   "css/app.css",
@@ -20,6 +20,7 @@
   "js/intro_kahve.js",
   "js/intro_lale.js",
   "js/intro_mum.js",
+  "js/intro_somine.js",
   "js/intro_yaz.js",
   "js/journal.js",
   "js/misc.js",
