@@ -20,7 +20,7 @@ function freshDb() {
       quoteIdx: 0, updated: Date.now()
     },
     tasks: [], notes: [], folders: [], days: {}, habits: [], books: [], photos: {}, deleted: {},
-    goals: [], vision: [], courses: [], skills: [], shows: [], months: {}
+    goals: [], vision: [], courses: [], skills: [], shows: [], months: {}, recurring: []
   };
 }
 
@@ -333,7 +333,7 @@ const S = {
   merge(local, remote) {
     const out = JSON.parse(JSON.stringify(local));
     out.deleted = Object.assign({}, remote.deleted || {}, local.deleted || {});
-    for (const coll of ['tasks', 'notes', 'folders', 'habits', 'books', 'goals', 'vision', 'courses', 'skills', 'shows']) {
+    for (const coll of ['tasks', 'notes', 'folders', 'habits', 'books', 'goals', 'vision', 'courses', 'skills', 'shows', 'recurring']) {
       const map = new Map();
       for (const x of (remote[coll] || [])) map.set(x.id, x);
       for (const x of (local[coll] || [])) {

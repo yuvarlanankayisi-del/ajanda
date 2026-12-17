@@ -45,7 +45,7 @@ const SECTIONS = [
   { k: 'travel', n: 'Gezi Günlüğü', i: 'pin', g: 3 },
   { k: 'quotes', n: 'Alıntılar', i: 'quote', g: 3 },
   { k: 'ideas', n: 'Fikir Defteri', i: 'bulb', g: 3 },
-  { k: 'money', n: 'Harcamalar', i: 'wallet', g: 3 },
+  { k: 'money', n: 'Harcamalar', i: 'wallet', to: 'money', g: 2, d: 'Bütçe ve kategoriler' },
   { k: 'recipes', n: 'Tarifler', i: 'pot', g: 3 },
   { k: 'letters', n: 'Kendime Mektuplar', i: 'mail', g: 3 },
   { k: 'year', n: 'Yıl Özeti', i: 'spark', g: 3 }

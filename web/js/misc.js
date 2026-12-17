@@ -54,9 +54,10 @@ Screens.search = {
         + grp('Dersler', 'cap', courses.map(c => `<button data-a="go" data-to="course" data-p='{"id":"${c.id}"}'>${ic('cap', 20)}<span class="sp">${snip(c.name)}<small>${snip(has(c.name) ? '' : [(c.topics || []).map(x => x.v).join(' · '), c.note].find(has))}</small></span></button>`))
         + grp('Hedefler', 'flag', goals.map(g => `<button data-a="go" data-to="goal" data-p='{"id":"${g.id}"}'>${ic('flag', 20)}<span class="sp">${snip(g.title)}<small>%${Math.round(S.goalPct(g) * 100)}${g.done ? ' · tamamlandı' : ''}</small></span></button>`))
         + grp('Dizi ve filmler', 'film', shows.map(x => `<button data-a="sShow" data-id="${x.id}">${ic('film', 20)}<span class="sp">${snip(x.title)}<small>${x.type === 'series' ? 'Dizi' : 'Film'}${x.platform ? ' · ' + U.esc(x.platform) : ''}</small></span></button>`))
-        + grp('Kitaplar', 'book', books.map(b => `<button data-a="sBook" data-id="${b.id}">${ic('book', 20)}<span class="sp">${snip(b.title)}<small>${U.esc(b.author || '')}</small></span></button>`));
+        + grp('Kitaplar', 'book', books.map(b => `<button data-a="sBook" data-id="${b.id}">${ic('book', 20)}<span class="sp">${snip(b.title)}<small>${U.esc(b.author || '')}</small></span></button>`))
+        + grp('Harcamalar', 'wallet', Money.entries().filter(e => has(e.d) || has(Money.cat(e.cat).n)).slice(0, 30).map(e => `<button data-a="sExp" data-k="${e.k}" data-i="${e.i}">${ic(Money.cat(e.cat).i, 20)}<span class="sp">${snip(e.d || Money.cat(e.cat).n)}<small>${U.fmt(e.k, 'long')} · ${Money.tl(e.a, 1)}</small></span></button>`));
       if (!res) res = `<p class="mu" style="text-align:center;padding:30px 0">"${U.esc(p.q)}" için sonuç bulunamadı.</p>`;
-    } else res = `<p class="mu" style="text-align:center;padding:30px 0;line-height:1.6">Görevler, notlar, günlük sayfaları, alışkanlıklar, hedefler ve kitaplar arasında arar.</p>`;
+    } else res = `<p class="mu" style="text-align:center;padding:30px 0;line-height:1.6">Görevler, notlar, günlük sayfaları, alışkanlıklar, hedefler, kitaplar ve harcamalar arasında arar.</p>`;
     return `<div class="topbar" style="padding-top:18px"><button class="icbtn box" data-a="back">${ic('back', 20, 1.8)}</button>
       <div class="row card sp" style="padding:2px 12px">${ic('search', 18)}<input class="bare" id="sq" placeholder="Her yerde ara" value="${U.esc(p.q || '')}" style="padding:10px 0;font-size:15px" autocomplete="off"></div></div>
       <div class="wrap pad">${res}</div>`;
@@ -67,6 +68,7 @@ Screens.search = {
     if (!p.q && !p.focused) { p.focused = 1; setTimeout(() => q.focus(), 250); }
   },
   acts: {
+    sExp(t) { Money.ym = t.dataset.k.slice(0, 7); Money.tab = 'ay'; App.go('money'); setTimeout(() => ExpSheet.open(t.dataset.k, +t.dataset.i), 350); },
     sTask(t) { const x = S.db.tasks.find(y => y.id === t.dataset.id); if (x) App.go('agenda', { k: x.date, view: 'day' }); },
     sNote(t) { App.go('note', { id: t.dataset.id }); },
     sDay(t) { App.go('journal', { k: t.dataset.k }); },
