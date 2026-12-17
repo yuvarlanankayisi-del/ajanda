@@ -1,7 +1,7 @@
 {
- "version": 29,
+ "version": 30,
  "date": "17.12.2026",
- "notes": "Küçük iyileştirmeler",
+ "notes": "Yeni: Harcamalar bölümü (bütçe, kategoriler, sabit giderler, istatistik)",
  "files": [
   "css/app.css",
   "img/kedi_body.png",
@@ -24,6 +24,7 @@
   "js/intro_yaz.js",
   "js/journal.js",
   "js/misc.js",
+  "js/money.js",
   "js/notes.js",
   "js/notify.js",
   "js/planner.js",
